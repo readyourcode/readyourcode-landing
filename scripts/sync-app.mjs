@@ -34,6 +34,14 @@ const sample = original.replace(
 if (original === sample)
 	throw Error("Check sample entry point before updating demo");
 writeFileSync(review, sample);
+const page = join(stage, "index.html");
+const html = readFileSync(page, "utf8");
+const guard = readFileSync(resolve("scripts/demo-scroll-guard.js"), "utf8");
+if (!html.includes("</head>")) throw Error("Check demo index.html head");
+writeFileSync(
+	page,
+	html.replace("</head>", `<script>${guard}</script>\n</head>`),
+);
 const styles = join(stage, "src/styles.css");
 writeFileSync(
 	styles,
